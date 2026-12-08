@@ -1,6 +1,14 @@
-{% if student.age > 18 %}
+<!-- {% if student.age > 18 %}
    <p>Eligible</p>
 {% else %}
     <p>Not Eligible</p>
 
+{% endif %} -->
+
+{% if stock == 0 %}
+  <p>Out of Stock</p>
+{% elif stock < 6 %}
+   <p>{{name}} is running out , buy fast</p>
+{% else %}
+    <p>{{name}} is available</p>
 {% endif %}

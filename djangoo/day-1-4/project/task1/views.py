@@ -18,14 +18,18 @@ def profile_view(request):
     return render(request,'task1/profile.html',context)
 
 def condition_view(request):
-    context = {
-            'student': {
-            'name':'Abin',
-            'age':21,
-            'place':'Kochi'
-        },
-        'skills':['python','java','c','Sql']
-        }
+    # context = {
+    #         'student': {
+    #         'name':'Abin',
+    #         'age':21,
+    #         'place':'Kochi'
+    #     },
+    #     'skills':['python','java','c','Sql']
+    #     }
 
-    
-    return render(request,'task1/condition.html',context)
+     context = {
+        'name':'Laptop',
+        'stock':5
+     }
+
+     return render(request,'task1/condition.html',context)
