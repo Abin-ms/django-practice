@@ -7,9 +7,13 @@ def temp1_view(request):
 def profile_view(request):
 
     context = {
+        'student': {
         'name':'Abin',
         'age':21,
         'place':'Kochi'
+    },
+    'skills':['python','java','c','Sql']
     }
 
     return render(request,'task1/profile.html',context)
+
