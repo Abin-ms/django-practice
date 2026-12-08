@@ -1,0 +1,7 @@
+<form method="POST" action="{% url 'postex' %}">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Enter Name : ">
+    <input type="text" name="age" placeholder="enter age">
+    <input type="text" name="job" placeholder="Enter job">
+    <button type="submit">Submitt</button>
+</form>

@@ -1,0 +1,16 @@
+{% extends 'todoos/base.html' %}
+{% block title%} Templatingg {% endblock %}
+{% block content %}
+<h1>{{name}}</h1>
+<h1>{{age}}</h1>
+<h1>{{skills}}</h1>
+<ul>
+    {% for skill in skills%}
+    <li>{{skill}}</li>
+    {% endfor %}
+</ul>
+
+{% if skills|length > 3%}
+<p>{{name}} has many skills</p>
+{% endif %}
+{% endblock %}

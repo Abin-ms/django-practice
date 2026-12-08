@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+        <label for="id_cred">Enter your id</label>
+        <input type="text" id="id_cred">
+        <br><br>
+        <label for="pass">Enter your password</label>
+        <input type="password" id="pass">
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+    <h1>Not registerd yet!!</h1>
+    <a href="{% url 'register' %}">Register now</a>
+</body>
+
+</html>

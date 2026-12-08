@@ -1,0 +1,33 @@
+.nav-1{
+    background-color: blue;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding-left: 50px;
+}
+.d1{
+    border: 1px solid black;   
+}
+.d2{
+    gap: 40px;
+     background-color: brown;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    border: 1px solid black;
+    padding-right: 200px;
+}
+.dd{
+    background-color: yellow;
+    height: 200px;
+    width: 100px;
+    padding: 40px;
+
+}
+/* .nav-1 a{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px ;
+} */
