@@ -33,3 +33,10 @@ def condition_view(request):
      }
 
      return render(request,'task1/condition.html',context)
+
+def loop_ex_view(request):
+    vari = {
+        'skills':['pyhton','java','c','sql']
+    }
+
+    return render(request,'task1/loop.html',vari)
