@@ -1,0 +1,14 @@
+<div style="border: 1px solid #ccc; padding: 16px; border-radius: 8px; width: 250px;">
+    <h3>{{ product.name }}</h3>
+    <p>Category: <strong>{{ product.category|title }}</strong></p>
+    <p>Price: ₹{{ product.price|floatformat:2 }}</p>
+    
+    <!-- Stock Availability Condition -->
+    {% if product.stock > 0 %}
+        <p style="color: green;">In Stock ({{ product.stock }} available)</p>
+    {% else %}
+        <p style="color: red;">Out of Stock</p>
+    {% endif %}
+
+    <a href="{% url 'product_detail' product.id %}">View Details</a>
+</div>

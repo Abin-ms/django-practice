@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Catalogue</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+    <h1>Product Catalogue</h1>
+
+    <!-- Search Form -->
+    <form method="GET" action="{% url 'product_list' %}" style="margin-bottom: 15px;">
+        <input type="text" name="q" placeholder="Search products..." value="{{ search_query }}">
+        {% if selected_category %}
+            <input type="hidden" name="category" value="{{ selected_category }}">
+        {% endif %}
+        <button type="submit">Search</button>
+        <a href="{% url 'product_list' %}">Reset</a>
+    </form>
+
+    <!-- Category Filters -->
+    <div style="margin-bottom: 20px;">
+        <strong>Categories:</strong>
+        <a href="{% url 'product_list' %}">All</a> |
+        {% for cat in categories %}
+            <a href="?category={{ cat }}">{{ cat|title }}</a> |
+        {% endfor %}
+    </div>
+
+    <!-- Product Grid using Reusable Card -->
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        {% for item in products %}
+            {% include 'products/product_card.html' with product=item %}
+        {% empty %}
+            <p>No products found matching your criteria.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

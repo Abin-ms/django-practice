@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+    <a href="{% url 'product_list' %}">&larr; Back to Catalogue</a>
+    
+    <h1>{{ product.name }}</h1>
+    <p><strong>Product ID:</strong> {{ product.id }}</p>
+    <p><strong>Category:</strong> {{ product.category|title }}</p>
+    <p><strong>Price:</strong> ₹{{ product.price|floatformat:2 }}</p>
+
+    {% if product.stock > 0 %}
+        <p style="color: green;"><strong>Status:</strong> In Stock ({{ product.stock }} units left)</p>
+    {% else %}
+        <p style="color: red;"><strong>Status:</strong> Out of Stock</p>
+    {% endif %}
+</body>
+</html>
