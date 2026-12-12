@@ -23,5 +23,5 @@ class Employee(models.Model):
     Created_on = models.DateField(default=timezone.now)
 
     def __str__(self):
-        return f"{self.name} {self.Department}"
+        return f"{self.Name} {self.Department}"
 
