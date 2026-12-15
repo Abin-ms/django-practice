@@ -4,3 +4,19 @@ from django.http import HttpResponse
 # Create your views here.
 def home(request):
     return HttpResponse("home page nibbaaa")
+
+def contact(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        age = request.POST.get('age')
+        email = request.POST.get('email')
+        message = request.POST.get('msg')
+
+        print(name)
+        print(age)
+        print(email)
+        print(message)
+
+        return HttpResponse("Request submitted succesfully")
+    else:
+        return render(request,'demo1/contact.html')

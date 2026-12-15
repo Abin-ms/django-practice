@@ -1,0 +1,12 @@
+<h1>Contact Us</h1>
+<form methos="POST">
+    {% csrf_token %}
+    <label for="">Enter Your Name : </label>
+    <input type="text" name="name">
+    <label for="">Enter your age : </label>
+    <input type="number" name="age">
+    <label for="">Enter you Email id : </label>
+    <input type="email" name="mail">
+    <label for="">Enter you message : </label>
+    <textarea name="message" id="" name="msg"></textarea>
+</form>
