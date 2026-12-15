@@ -5,7 +5,7 @@ from django.http import HttpResponse
 def home(request):
     return HttpResponse("home page nibbaaa")
 
-def contact(request):
+def contact_view(request):
     if request.method == 'POST':
         name = request.POST.get('name')
         age = request.POST.get('age')
