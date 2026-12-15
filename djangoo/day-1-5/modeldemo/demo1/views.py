@@ -31,6 +31,8 @@ def demo_form_view(request):
             email = form.cleaned_data['email']
             message = form.cleaned_data['message']
 
+            print(name)
+
             return HttpResponse("Form submitted succesfully")
 
     else:
