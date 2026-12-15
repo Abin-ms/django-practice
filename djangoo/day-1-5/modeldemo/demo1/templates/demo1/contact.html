@@ -1,4 +1,4 @@
-<h1>Contact Us</h1>
+<!-- <h1>Contact Us</h1>
 <form methos="POST">
     {% csrf_token %}
     <label for="">Enter Your Name : </label>
@@ -9,5 +9,12 @@
     <input type="email" name="mail">
     <label for="">Enter you message : </label>
     <textarea name="message" id="" name="msg"></textarea>
+    <button type="submit" >Submit</button>
+</form> -->
+
+<h1>Contact us</h1>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
     <button type="submit" >Submit</button>
 </form>
