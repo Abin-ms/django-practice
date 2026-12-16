@@ -6,3 +6,6 @@ class demoform(forms.Form):
     message = forms.CharField(
         widget=forms.Textarea
     )
+    password = forms.CharField(
+        widget=forms.PasswordInput
+    )
