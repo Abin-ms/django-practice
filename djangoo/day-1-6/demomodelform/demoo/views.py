@@ -1,9 +1,20 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.shortcuts import render , redirect
+from django.http import HttpResponse 
 from .forms import demoform
+from .models import post
 # Create your views here.
 def home(request):
     return HttpResponse("workingggg")
 def demo_model_form_view(request):
-    form = demoform()
+    if request.method == 'POST':
+        form = demoform(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('sub_succes')
+    else:
+        form = demoform()
+
     return render(request,'demoo/index.html',{'form':form})
+def submission_succesfull_view(request):
+    return HttpResponse("Form submitted succesfullly!!!!")
