@@ -11,6 +11,11 @@ def demo_model_form_view(request):
 
         if form.is_valid():
             form.save()
+            name = request.POST.get('Name')
+            email = request.POST.get('Email')
+
+            print(name)
+            print(email)
             return redirect('sub_succes')
     else:
         form = demoform()
