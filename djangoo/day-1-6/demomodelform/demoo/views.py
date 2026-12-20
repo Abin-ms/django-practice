@@ -2,6 +2,7 @@ from django.shortcuts import render , redirect
 from django.http import HttpResponse 
 from .forms import demoform
 from .models import post
+from django.contrib import messages
 # Create your views here.
 def home(request):
     return HttpResponse("workingggg")
@@ -11,12 +12,17 @@ def demo_model_form_view(request):
 
         if form.is_valid():
             form.save()
-            name = request.POST.get('Name')
-            email = request.POST.get('Email')
+            # name = request.POST.get('Name')
+            # email = request.POST.get('Email')
 
-            print(name)
-            print(email)
-            return redirect('sub_succes')
+            # print(name)
+            # print(email)
+
+            messages.success(request,"Form successfully submitted.....")
+
+            return redirect('demo_form')
+        else:
+            messages.error(request,"Please correct the errors")
     else:
         form = demoform()
 

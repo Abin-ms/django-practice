@@ -1,6 +1,38 @@
+{% if messages %}
+ {% for message in messages %}
+ <p class="{{ message.tags }}">
+    {{ message }}
+ </p>
+ {% endfor %}
+ {% endif %}
 <h1>Registration form</h1>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit" >Submmit</button>
 </form>
+<style>
+    .success {
+        background-color: #d4edda;
+        color: green;
+        padding: 12px;
+    }
+
+    .error {
+        background-color: #f8d7da;
+        color: red;
+        padding: 12px;
+    }
+
+    .warning {
+        background-color: #fff3cd;
+        color: orange;
+        padding: 12px;
+    }
+
+    .info {
+        background-color: #d1ecf1;
+        color: blue;
+        padding: 12px;
+    }
+</style>
